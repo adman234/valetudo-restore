@@ -204,7 +204,7 @@ made in the UI. To re-seed, delete `settings.json` from the config volume.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `VR_ROBOT_HOST` | `192.168.50.117` | robot IP or hostname |
+| `VR_ROBOT_HOST` | `192.168.1.100` | robot IP or hostname |
 | `VR_ROBOT_PORT` | `22` | SSH port |
 | `VR_ROBOT_USER` | `root` | SSH user |
 | `VR_SSH_KEY_PATH` | `/config/valetudo_key` | private key path inside the container |
@@ -263,7 +263,7 @@ services:
       - ./backups:/backups
     environment:
       TZ: "Europe/London"
-      VR_ROBOT_HOST: "192.168.50.117"
+      VR_ROBOT_HOST: "192.168.1.100"
       VR_BACKUP_HOUR: "2"
       VR_BACKUP_MINUTE: "30"
       VR_KEEP_BACKUPS: "14"
@@ -428,7 +428,7 @@ Notifications are sent as a JSON `POST` to the webhook URL:
   "source": "valetudo-restore",
   "event": "wiped",
   "message": "Valetudo binary is gone - /data was wiped",
-  "robot": "192.168.50.117",
+  "robot": "192.168.1.100",
   "ts": 1787680000,
   "detail": {}
 }

@@ -18,7 +18,7 @@ _lock = threading.Lock()
 
 class Settings(BaseModel):
     # --- robot connection ---
-    robot_host: str = "192.168.50.117"
+    robot_host: str = "192.168.1.100"
     robot_port: int = 22
     robot_user: str = "root"
     ssh_key_path: str = "/config/valetudo_key"
