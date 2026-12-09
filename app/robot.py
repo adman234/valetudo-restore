@@ -239,8 +239,9 @@ class RobotClient:
         with open(self.key_path, "r", encoding="utf-8") as fh:
             data = fh.read()
         last = None
-        for cls in (paramiko.RSAKey, paramiko.Ed25519Key,
-                    paramiko.ECDSAKey, paramiko.DSSKey):
+        # paramiko 4 dropped DSA keys; keep using them only where the library still has them
+        kinds = (paramiko.RSAKey, paramiko.Ed25519Key, paramiko.ECDSAKey, getattr(paramiko, "DSSKey", None))
+        for cls in (k for k in kinds if k is not None):
             try:
                 return cls.from_private_key(io.StringIO(data))
             except Exception as e:  # try the next key type
